@@ -1,4 +1,4 @@
-export async function fetchFn() {
+async function fetchFn() {
 	if (!opt.target)
 		return new Response( mih ? null : '{ "code": 400, "message": "Missing \'target\' query parameter" }', {
 			status: 400,
