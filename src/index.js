@@ -2,7 +2,7 @@ import { fetchFn } from './src/fetch.js'
 export default {
 	async fetch(rq, env, ctx) {
 		const url = new URL(rq.url),
-		isTrue = o => !!o && !['false', 'no', 'not'].includes(o.toLowerCase()),
+		isTrue = o => !!o && (typeof o === 'string' ? !['false', 'no', 'not'].includes(o.toLowerCase()) : 1),
 		dfh = o => {
 			const r = {},
 			h = {
@@ -40,10 +40,10 @@ export default {
 		}
 
 		if (!['GET', 'POST', 'HEAD'].includes(mh))
-			return new Response('Method Not Allowed', {
+			return new Response('Method Not Allowed', dfh({
 				status: 405,
-				headers: dfh({ Allow: 'GET, POST, HEAD, OPTIONS' })
-			});
+				headers: { Allow: 'GET, POST, HEAD, OPTIONS' }
+			}));
 
 		if (mh === 'GET' || mih) url.searchParams.forEach((e, k) => opt[k] = e);
 		else try { Object.assign(opt, await rq.json()); } catch(_) {
@@ -54,7 +54,7 @@ export default {
 			});
 		}
 
-		if (pn('fetch')) fetchFn();
+		if (pn('fetch')) return fetchFn({ opt, mih, dfh, isTrue, url, bsfe });
 		/* else if (pn('jump')) {
 			
 		}*/
