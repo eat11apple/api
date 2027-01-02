@@ -128,7 +128,7 @@ export async function fetchFn(ix) {
 					redirect: 'manual'
 				}
 			);
-			if (opts & opts.redirect === 'manual' || ![300, 301, 302, 303, 304, 305, 306, 307, 308].includes(r.status))
+			if (opts && opts.redirect === 'manual' || ![300, 301, 302, 303, 304, 305, 306, 307, 308].includes(r.status))
 				break;
 			if (i === 4) throw new Error('Too many redirects!');
 			const l = r.headers.get('Location');
