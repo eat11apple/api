@@ -1,4 +1,6 @@
 import { fetchFn } from './fetch.js'
+import { faviconFn } from './favicon.js'
+
 export default {
 	async fetch(rq, env, ctx) {
 		const url = new URL(rq.url),
@@ -38,7 +40,17 @@ export default {
 				b[i] = n.charCodeAt(i);
 			return new TextDecoder().decode(b);
 		}, // Base64 Decode
-		CTJ = 'application/json; charset=utf-8'
+		CTJ = 'application/json; charset=utf-8',
+		ARGS = {
+			opt,
+			mih,
+			dfh,
+			isTrue,
+			url,
+			bsfe,
+			bsfd,
+			CTJ
+		}
 
 		if (mh === 'OPTIONS') {
 			return new Response(null,
@@ -80,17 +92,9 @@ export default {
 				);
 			}
 
-		if (pn('fetch'))
-			return fetchFn({
-				opt,
-				mih,
-				dfh,
-				isTrue,
-				url,
-				bsfe,
-				CTJ
-			});
-			/* else if (pn('jump')) {
+		if (pn('fetch')).return fetchFn(ARGS);
+		else if (pn('favicon.ico')) faviconFn(ARGS);
+				/* else if (pn('jump')) {
 			
 		}*/
 
