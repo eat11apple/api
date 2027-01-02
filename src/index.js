@@ -92,7 +92,7 @@ export default {
 				);
 			}
 
-		if (pn('fetch')).return fetchFn(ARGS);
+		if (pn('fetch')) return fetchFn(ARGS);
 		else if (pn('favicon.ico')) faviconFn(ARGS);
 				/* else if (pn('jump')) {
 			
