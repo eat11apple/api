@@ -146,7 +146,7 @@ export async function fetchFn(ix) {
 		} catch (_) {}
 		return new Response(
 			ix.mih ? null : r.body,
-			isTrue(ix.opt.follow) ? ix.dfh(i) : ix.dfh(
+			ix.isTrue(ix.opt.follow) ? ix.dfh(i) : ix.dfh(
 				{
 					headers: {
 						meta: s,
