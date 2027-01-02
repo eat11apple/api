@@ -1,4 +1,4 @@
-import { fetchFn } from './src/fetch.js'
+import { fetchFn } from './fetch.js'
 export default {
 	async fetch(rq, env, ctx) {
 		const url = new URL(rq.url),
