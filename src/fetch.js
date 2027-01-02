@@ -12,7 +12,7 @@ export async function fetchFn() {
 				status: 400,
 				statusText: 'Bad Request',
 				headers: {
-					'Content-Type': 'application/json; charset=utf-8'
+					'Content-Type': CTJ
 				}
 			})
 		);
@@ -43,7 +43,7 @@ export async function fetchFn() {
 					status: 400,
 					statusText: 'Bad Request',
 					headers: {
-						'Content-Type': 'application/json; charset=utf-8'
+						'Content-Type': CTJ
 					}
 				})
 			);
@@ -57,7 +57,7 @@ export async function fetchFn() {
 					status: 400,
 					statusText: 'Bad Request',
 					headers: {
-						'Content-Type': 'application/json; charset=utf-8'
+						'Content-Type': CTJ
 					}
 				})
 			);
@@ -71,7 +71,7 @@ export async function fetchFn() {
 					status: 400,
 					statusText: 'Bad Request',
 					headers: {
-						'Content-Type': 'application/json; charset=utf-8'
+						'Content-Type': CTJ
 					}
 				})
 			);
@@ -85,7 +85,7 @@ export async function fetchFn() {
 				status: 400,
 				statusText: 'Bad Request',
 				headers: {
-					'Content-Type': 'application/json; charset=utf-8'
+					'Content-Type': CTJ
 				}
 			})
 		);
@@ -97,7 +97,7 @@ export async function fetchFn() {
 				status: 400,
 				statusText: 'Bad Request',
 				headers: {
-					'Content-Type': 'application/json; charset=utf-8'
+					'Content-Type': CTJ
 				}
 			})
 		);
@@ -108,7 +108,7 @@ export async function fetchFn() {
 				status: 400,
 				statusText: 'Bad Request',
 				headers: {
-					'Content-Type': 'application/json; charset=utf-8'
+					'Content-Type': CTJ
 				}
 			})
 		);
@@ -163,7 +163,7 @@ export async function fetchFn() {
 			'\\"')}`}" }`, dfh({
 				status: 400,
 				headers: {
-					'Content-Type': 'application/json; charset=utf-8'
+					'Content-Type': CTJ
 				}
 			})
 		);
