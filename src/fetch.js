@@ -61,7 +61,7 @@ export async function fetchFn(ix) {
 					}
 				})
 			);
-		if (tg.hostname === url.hostname)
+		if (tg.hostname === ix.url.hostname)
 			return new Response(
 				ix.mih ? null : `{
 				"code": 400,
